@@ -310,19 +310,5 @@ AUTOTRADE_TUNE_SMA_MAX = 75
 # django-crontab（ジョブ）
 # ==========================
 CRONJOBS = [
-    # 朝準備（ACTIVE判定 + 毎朝チューニング候補作成）
-    ("30 6 * * 1-5", "autotrade.jobs.morning_prepare.run", ">> /tmp/autotrade_morning.log 2>&1"),
-
-    # 場前の戦略確定
-    ("55 8 * * 1-5", "autotrade.jobs.decide_strategy.run", ">> /tmp/autotrade_decide.log 2>&1"),
-
-    # 場中デモ/本番準備
-    ("*/1 9-15 * * 1-5", "autotrade.jobs.intraday_trade.run", ">> /tmp/autotrade_intraday_trade.log 2>&1"),
-    ("*/1 9-15 * * 1-5", "autotrade.jobs.intraday_guard.run", ">> /tmp/autotrade_intraday_guard.log 2>&1"),
-
-    # 引け処理
-    ("30 15 * * 1-5", "autotrade.jobs.end_of_day.run", ">> /tmp/autotrade_eod.log 2>&1"),
-
-    # 引け後STOP救済（STOP日のみ、旧ACTIVEより良い候補があれば昇格）
-    ("35 15 * * 1-5", "autotrade.jobs.eod_stop_rescue.run", ">> /tmp/autotrade_eod_stop_rescue.log 2>&1"),
+    # autotrade未使用のため全ジョブ削除（2026-12-23）。定期実行はOS crontab側で管理。
 ]
